@@ -1,0 +1,12 @@
+# Cloud-init applies this network configuration on first boot.
+network:
+  version: 2
+  wifis:
+    renderer: NetworkManager
+    wlan0:
+      dhcp4: true
+      regulatory-domain: "REPLACE_WITH_COUNTRY_CODE"
+      access-points:
+        "REPLACE_WITH_WIFI_SSID":
+          password: "REPLACE_WITH_WIFI_PASSWORD"
+      optional: false

@@ -1,0 +1,34 @@
+#cloud-config
+
+hostname: pi-zero-2w
+manage_etc_hosts: true
+timezone: Etc/UTC
+locale: en_US.UTF-8
+
+users:
+  - name: wardriver
+    groups: users,adm,dialout,audio,netdev,video,plugdev,cdrom,games,input,gpio,spi,i2c,render,sudo
+    shell: /bin/bash
+    lock_passwd: true
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    ssh_authorized_keys:
+      - REPLACE_WITH_YOUR_SSH_PUBLIC_KEY
+
+ssh_pwauth: false
+
+packages:
+  - fish
+  - git
+  - curl
+
+runcmd:
+  - chsh -s /usr/bin/fish wardriver
+  - git clone --branch pi-zero-2w --single-branch https://github.com/wandering-andy/Quartermaster.git /home/wardriver/Quartermaster
+  - chown -R wardriver:wardriver /home/wardriver/Quartermaster
+
+power_state:
+  delay: now
+  mode: reboot
+  message: "Rebooting to apply cloud-init configuration"
+  timeout: 30
+  condition: true
